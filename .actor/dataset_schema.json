@@ -1,0 +1,73 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "title": "B2B Leads & AI Markdown Overview",
+      "transformation": {
+        "fields": [
+          "domain",
+          "url",
+          "statusCode",
+          "title",
+          "emails",
+          "phones",
+          "socialLinks",
+          "techStack",
+          "estimatedTokens",
+          "pagesScanned",
+          "llmsTxtDigest"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "domain": {
+            "label": "Domain",
+            "format": "text"
+          },
+          "url": {
+            "label": "Source URL",
+            "format": "link"
+          },
+          "statusCode": {
+            "label": "HTTP",
+            "format": "number"
+          },
+          "title": {
+            "label": "Title",
+            "format": "text"
+          },
+          "emails": {
+            "label": "Verified Emails",
+            "format": "array"
+          },
+          "phones": {
+            "label": "Phones",
+            "format": "array"
+          },
+          "socialLinks": {
+            "label": "Social Profiles",
+            "format": "object"
+          },
+          "techStack": {
+            "label": "Tech Stack",
+            "format": "array"
+          },
+          "estimatedTokens": {
+            "label": "Est. LLM Tokens",
+            "format": "number"
+          },
+          "pagesScanned": {
+            "label": "Pages Scanned",
+            "format": "number"
+          },
+          "llmsTxtDigest": {
+            "label": "llms.txt Digest",
+            "format": "text"
+          }
+        }
+      }
+    }
+  }
+}

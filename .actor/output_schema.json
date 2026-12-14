@@ -1,0 +1,11 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "B2B Contact, Tech Stack & AI Markdown Output",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Enriched B2B Leads & AI Markdown Dataset",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}

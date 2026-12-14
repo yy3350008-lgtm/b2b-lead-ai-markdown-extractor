@@ -1,0 +1,18 @@
+{
+  "actorSpecification": 1,
+  "name": "b2b-lead-ai-markdown-extractor",
+  "title": "B2B Contact, Tech Stack & AI Markdown Extractor",
+  "description": "Ultra-fast B2B lead enricher & AI/RAG website-to-Markdown converter. Extracts verified emails, phones, social links, 36+ SaaS/tech-stack signals, JSON-LD & clean LLM-ready Markdown without browser overhead.",
+  "version": "0.0",
+  "buildTag": "latest",
+  "minMemoryMbytes": 128,
+  "defaultMemoryMbytes": 256,
+  "maxMemoryMbytes": 1024,
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  }
+}
