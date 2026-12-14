@@ -42,3 +42,12 @@ Turn any list of company URLs or domains into **verified B2B sales intelligence*
   "cleanMarkdown": "# Full-stack web scraping and data extraction platform..."
 }
 ```
+
+## Transparent Pay-Per-Event (PPE) Pricing
+
+| Event | Unit Price | Per 1,000 Units | When Charged |
+| --- | --- | --- | --- |
+| `domain-enriched` | `$0.004` | `$4.00` | Per domain crawled & converted to clean AI Markdown + 36+ SaaS signals |
+| `verified-contact-lead` | `$0.002` | `$2.00` | Bonus event charged **only** when >=1 verified business email or phone is found |
+
+Every run also writes `BILLING_TELEMETRY.json` to Key-Value Store and strictly honors your Apify `Maximum cost per run` cap.

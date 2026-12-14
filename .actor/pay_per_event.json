@@ -1,0 +1,12 @@
+{
+  "domain-enriched": {
+    "eventTitle": "B2B Domain Enriched & Converted to AI Markdown",
+    "eventDescription": "Charged per target domain crawled for tech-stack detection (36+ SaaS signals), JSON-LD metadata, and clean LLM-ready Markdown extraction ($4.00 per 1,000 domains).",
+    "eventPriceUsd": 0.004
+  },
+  "verified-contact-lead": {
+    "eventTitle": "Verified Business Contact Lead Extracted",
+    "eventDescription": "Value-based bonus event charged only when at least one verified business email address or phone number is discovered on the target domain ($2.00 per 1,000 verified contact leads).",
+    "eventPriceUsd": 0.002
+  }
+}
