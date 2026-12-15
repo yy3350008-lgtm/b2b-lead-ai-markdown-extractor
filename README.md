@@ -51,3 +51,48 @@ Turn any list of company URLs or domains into **verified B2B sales intelligence*
 | `verified-contact-lead` | `$0.002` | `$2.00` | Bonus event charged **only** when >=1 verified business email or phone is found |
 
 Every run also writes `BILLING_TELEMETRY.json` to Key-Value Store and strictly honors your Apify `Maximum cost per run` cap.
+
+## Quick Start: API & MCP Agent Integration
+
+### 1. Call via Python (`apify-client`)
+```python
+from apify_client import ApifyClient
+
+client = ApifyClient("YOUR_APIFY_API_TOKEN")
+run = client.actor("ponderable_zeitgeist/b2b-lead-ai-markdown-extractor").call(run_input={
+  "startUrls": [
+    {
+      "url": "https://apify.com"
+    },
+    {
+      "url": "https://stripe.com"
+    }
+  ],
+  "crawlContactPages": true,
+  "maxPagesPerDomain": 3,
+  "includeCleanMarkdown": true
+})
+
+for item in client.dataset(run["defaultDatasetId"]).iterate_items():
+    print(item)
+```
+
+### 2. Connect directly to Claude Desktop, Cursor, or Windsurf via Apify MCP
+Every input field is strictly typed for zero-hallucination AI Agent tool calling via `https://mcp.apify.com`:
+```json
+{
+  "mcpServers": {
+    "apify-b2b-lead-ai-markdown-extractor": {
+      "url": "https://mcp.apify.com/sse?actors=ponderable_zeitgeist/b2b-lead-ai-markdown-extractor",
+      "headers": {
+        "Authorization": "Bearer YOUR_APIFY_API_TOKEN"
+      }
+    }
+  }
+}
+```
+
+### 3. Scheduled Automation & Custom Enterprise Pipelines
+- **n8n / Make / Zapier Webhooks**: Pair with Apify Schedules to push structured JSON alerts directly into Slack, HubSpot, Salesforce, Clay, or Airtable.
+- **Search Tags**: B2B email scraper, website contact extractor, company domain tech stack detector, website to Markdown API for LLM & RAG, llms.txt generator, MCP server tool.
+
