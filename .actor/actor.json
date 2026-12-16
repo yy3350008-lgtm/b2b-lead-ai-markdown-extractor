@@ -1,11 +1,15 @@
 {
   "actorSpecification": 1,
   "name": "b2b-lead-ai-markdown-extractor",
-  "title": "B2B Contact, Tech Stack & AI Markdown Extractor",
-  "description": "Ultra-fast B2B lead enricher & AI/RAG website-to-Markdown converter. Extracts verified emails, phones, social links, 36+ SaaS/tech-stack signals, JSON-LD & clean LLM-ready Markdown without browser overhead.",
+  "title": "B2B Email, Phone, Tech Stack & Website Markdown Scraper",
+  "description": "Extract verified B2B emails, phones, LinkedIn/X links, 36+ SaaS tech-stack signals & LLM Markdown ($4/1K domains). Auto-crawls /contact, /about & /pricing via fast HTTP without browser overhead. Try free on Apify!",
   "version": "0.0",
   "buildTag": "latest",
-  "categories": ["LEAD_GENERATION", "AI", "BUSINESS"],
+  "categories": [
+    "LEAD_GENERATION",
+    "AI",
+    "BUSINESS"
+  ],
   "minMemoryMbytes": 128,
   "defaultMemoryMbytes": 256,
   "maxMemoryMbytes": 1024,

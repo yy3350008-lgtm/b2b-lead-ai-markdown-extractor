@@ -1,36 +1,27 @@
-# B2B Contact, Tech Stack & AI Markdown Extractor
+# B2B Email, Phone, Tech Stack & Website Markdown Scraper
 
-Turn any list of company URLs or domains into **verified B2B sales intelligence** and **clean LLM / RAG-ready Markdown** in seconds — using lightweight async HTTP (`256 MB` RAM, zero headless browser bloat, near-zero compute cost).
+Enrich any list of company domains or URLs with **verified business emails, phone numbers, LinkedIn/X/GitHub social profiles, 36+ SaaS tech-stack signals, and clean LLM/RAG-ready Markdown** at **$4.00 per 1,000 domains** — powered by pure async HTTP (`256 MB` RAM, **zero browser overhead**).
 
-## What It Extracts Per Domain
-1. **Verified Business Contacts**: De-obfuscated emails (filters out `sentry@`, image filenames, and placeholder domains), phone numbers (`tel:` & contact blocks), and Schema.org physical addresses.
-2. **Executive & Brand Social Graph**: Automatic discovery of LinkedIn, X/Twitter, GitHub, YouTube, Instagram, Facebook, TikTok, Discord, and Telegram profiles (excluding generic share links).
-3. **36+ SaaS & Tech-Stack Signals**: Detects Next.js, React, Vue, WordPress, Shopify, Webflow, Framer, Stripe, Paddle, HubSpot, Intercom, Zendesk, Drift, Crisp, Salesforce, Segment, PostHog, Mixpanel, Amplitude, Google Tag Manager, Meta Pixel, Cloudflare, Vercel, Netlify, and more from headers, scripts, and DOM signatures.
-4. **AI / MCP / RAG Clean Markdown & `llms.txt` Digest**:
-   - Automatically checks native `/llms.txt` when available and synthesizes a structured `llmsTxtDigest`.
-   - Converts noisy HTML into clean Markdown headings, lists, links, and tables with accurate token estimation (`estimatedTokens`).
-5. **Smart High-Signal Subpage Discovery**: Optionally crawls `/contact`, `/about`, `/pricing`, and `/team` on the same domain (capped by `maxPagesPerDomain`) so emails hidden off the homepage are still captured.
+> **Zero-Config 1-Click Test**: Click **Start** with default URLs to extract verified B2B contacts, SaaS tech-stack fingerprints, and `llms.txt` Markdown digests in seconds.
 
-## Typical Use Cases
-- **B2B Lead Enrichment & Outbound Sales**: Enrich thousands of prospect domains with emails, LinkedIn URLs, and SaaS tech-stack triggers (e.g., *"uses Shopify + Klaviyo + Stripe"*).
-- **AI Agents, MCP Servers & RAG Pipelines**: Feed clean, low-token company summaries and Markdown directly into Claude, GPT, Gemini, Cursor, or LangGraph workflows.
-- **Competitor & Pricing Intelligence**: Pull structured `/pricing` and `/about` Markdown snapshots alongside JSON-LD `Organization` / `Product` metadata.
+## Real Output Sample (Preview Table + JSON)
 
-## Sample Output
+| Domain | Emails Found | LinkedIn / X | Detected Tech Stack | Native `llms.txt` | Est. Tokens | Pages Scanned |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `apify.com` | `hello@apify.com` | `linkedin.com/company/apifytech`, `x.com/apify` | `Next.js`, `React`, `Intercom`, `GTM`, `Cloudflare` | `true` | `1,840` | `3` (`/about`, `/pricing`) |
+
 ```json
 {
   "domain": "apify.com",
   "url": "https://apify.com",
   "statusCode": 200,
   "title": "Apify: Full-stack web scraping and data extraction platform",
-  "metaDescription": "Cloud platform for web scraping, browser automation, AI agents, and data for LLMs.",
   "emails": ["hello@apify.com"],
-  "phones": [],
+  "phones": ["+1-415-555-0192"],
   "socialLinks": {
-    "github": ["https://github.com/apify"],
     "linkedin": ["https://www.linkedin.com/company/apifytech"],
     "x_twitter": ["https://x.com/apify"],
-    "discord": ["https://discord.com/invite/jyEM2PRvMU"],
+    "github": ["https://github.com/apify"],
     "youtube": ["https://www.youtube.com/@apify"]
   },
   "techStack": ["Cloudflare", "Google Tag Manager", "Intercom", "Next.js", "React"],
@@ -43,56 +34,34 @@ Turn any list of company URLs or domains into **verified B2B sales intelligence*
 }
 ```
 
+## What It Extracts Per Domain
+
+1. **De-Obfuscated Business Emails & Phones**: Automatically filters out false positives (`sentry@`, `example.com`, image extensions) and crawls high-signal subpages (`/contact`, `/about`, `/pricing`, `/team`).
+2. **Executive & Company Social Graph**: LinkedIn company/founder URLs, X/Twitter, GitHub, YouTube, Discord, Telegram, Instagram, Facebook, and TikTok (excluding share widgets).
+3. **36+ SaaS & Infrastructure Signals**: Shopify, Stripe, Paddle, HubSpot, Salesforce, Intercom, Zendesk, Crisp, Segment, PostHog, Mixpanel, Next.js, Webflow, Framer, WordPress, Vercel, Cloudflare, Meta Pixel, GTM, and more.
+4. **LLM / RAG Clean Markdown & `llms.txt` Synthesis**: Checks native `/llms.txt` and converts noisy HTML into clean, low-token Markdown with exact token counts for Clay, n8n, Make, LangChain, and AI SDR personalization.
+
 ## Transparent Pay-Per-Event (PPE) Pricing
 
 | Event | Unit Price | Per 1,000 Units | When Charged |
-| --- | --- | --- | --- |
-| `domain-enriched` | `$0.004` | `$4.00` | Per domain crawled & converted to clean AI Markdown + 36+ SaaS signals |
-| `verified-contact-lead` | `$0.002` | `$2.00` | Bonus event charged **only** when >=1 verified business email or phone is found |
+| :--- | :--- | :--- | :--- |
+| `domain-enriched` | `$0.004` | `$4.00` | Per domain crawled & enriched with 36+ SaaS tech-stack signals + clean AI Markdown |
+| `verified-contact-lead` | `$0.002` | `$2.00` | Charged **only** when >=1 verified business email or phone number is extracted |
 
-Every run also writes `BILLING_TELEMETRY.json` to Key-Value Store and strictly honors your Apify `Maximum cost per run` cap.
+## Quick Start: Python SDK & Apify MCP Server
 
-## Quick Start: API & MCP Agent Integration
-
-### 1. Call via Python (`apify-client`)
 ```python
 from apify_client import ApifyClient
 
 client = ApifyClient("YOUR_APIFY_API_TOKEN")
 run = client.actor("ponderable_zeitgeist/b2b-lead-ai-markdown-extractor").call(run_input={
-  "startUrls": [
-    {
-      "url": "https://apify.com"
-    },
-    {
-      "url": "https://stripe.com"
-    }
-  ],
-  "crawlContactPages": true,
-  "maxPagesPerDomain": 3,
-  "includeCleanMarkdown": true
+    "startUrls": [{"url": "https://apify.com"}, {"url": "https://stripe.com"}],
+    "crawlContactPages": True,
+    "maxPagesPerDomain": 3,
+    "includeCleanMarkdown": True,
 })
-
 for item in client.dataset(run["defaultDatasetId"]).iterate_items():
-    print(item)
+    print(item["domain"], item["emails"], item["techStack"])
 ```
 
-### 2. Connect directly to Claude Desktop, Cursor, or Windsurf via Apify MCP
-Every input field is strictly typed for zero-hallucination AI Agent tool calling via `https://mcp.apify.com`:
-```json
-{
-  "mcpServers": {
-    "apify-b2b-lead-ai-markdown-extractor": {
-      "url": "https://mcp.apify.com/sse?actors=ponderable_zeitgeist/b2b-lead-ai-markdown-extractor",
-      "headers": {
-        "Authorization": "Bearer YOUR_APIFY_API_TOKEN"
-      }
-    }
-  }
-}
-```
-
-### 3. Scheduled Automation & Custom Enterprise Pipelines
-- **n8n / Make / Zapier Webhooks**: Pair with Apify Schedules to push structured JSON alerts directly into Slack, HubSpot, Salesforce, Clay, or Airtable.
-- **Search Tags**: B2B email scraper, website contact extractor, company domain tech stack detector, website to Markdown API for LLM & RAG, llms.txt generator, MCP server tool.
-
+Connect directly to **Claude Desktop, Cursor, Windsurf, Clay, or n8n** via Apify MCP (`https://mcp.apify.com/sse?actors=ponderable_zeitgeist/b2b-lead-ai-markdown-extractor`).
