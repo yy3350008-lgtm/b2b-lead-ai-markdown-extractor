@@ -2,6 +2,8 @@
 
 Enrich any list of company domains or URLs with **verified business emails, phone numbers, LinkedIn/X/GitHub social profiles, 36+ SaaS tech-stack signals, and clean LLM/RAG-ready Markdown** at **$4.00 per 1,000 domains** — powered by pure async HTTP (`256 MB` RAM, **zero browser overhead**).
 
+> **Free Tier & Zero-Key Local CLI**: Apify's **$5.00/mo free Starter credit** covers **1,250 B2B domains/month** (the prefilled 1-Click test costs **~$0.01**). Need a single live domain right inside Claude Code or Cursor with zero API key? Run `uvx apify-b2b-rag-mcp-server` (`v0.5.1` on Official MCP Registry), then scale 10–10,000+ domains here on Apify Cloud.
+
 > **Zero-Config 1-Click Test**: Click **Start** with default URLs to extract verified B2B contacts, SaaS tech-stack fingerprints, and `llms.txt` Markdown digests in seconds.
 
 ## Real Output Sample (Preview Table + JSON)
@@ -65,3 +67,8 @@ for item in client.dataset(run["defaultDatasetId"]).iterate_items():
 ```
 
 Connect directly to **Claude Desktop, Cursor, Windsurf, Clay, or n8n** via Apify MCP (`https://mcp.apify.com/sse?actors=ponderable_zeitgeist/b2b-lead-ai-markdown-extractor`).
+
+### 1-Command Claude Code CLI Setup
+```bash
+claude mcp add --transport sse apify-b2b-lead-ai-markdown-extractor "https://mcp.apify.com/sse?actors=ponderable_zeitgeist/b2b-lead-ai-markdown-extractor" --header "Authorization: Bearer YOUR_APIFY_API_TOKEN"
+```

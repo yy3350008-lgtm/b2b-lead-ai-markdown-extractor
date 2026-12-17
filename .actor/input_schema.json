@@ -32,7 +32,8 @@
       "description": "Maximum total pages (root + discovered high-signal subpages) fetched per domain.",
       "default": 3,
       "minimum": 1,
-      "maximum": 15
+      "maximum": 15,
+      "prefill": 4
     },
     "includeCleanMarkdown": {
       "title": "Include Clean LLM / RAG Markdown",
@@ -46,7 +47,8 @@
       "description": "Maximum characters of clean Markdown emitted per domain record.",
       "default": 15000,
       "minimum": 500,
-      "maximum": 100000
+      "maximum": 100000,
+      "prefill": 12000
     },
     "proxyConfiguration": {
       "title": "Proxy Configuration",
