@@ -1,4 +1,4 @@
-# B2B Email, Phone, Tech Stack & Website Markdown Scraper
+# B2B Email, Phone, Tech Stack & Markdown Scraper
 
 Enrich any list of company domains or URLs with **verified business emails, phone numbers, LinkedIn/X/GitHub social profiles, 36+ SaaS tech-stack signals, and clean LLM/RAG-ready Markdown** at **$4.00 per 1,000 domains** — powered by pure async HTTP (`256 MB` RAM, **zero browser overhead**).
 

@@ -1,8 +1,8 @@
 {
   "actorSpecification": 1,
   "name": "b2b-lead-ai-markdown-extractor",
-  "title": "B2B Email, Phone, Tech Stack & Website Markdown Scraper",
-  "description": "Extract verified B2B emails, phones, LinkedIn/X links, 36+ SaaS tech-stack signals & LLM Markdown ($4/1K domains). Auto-crawls /contact, /about & /pricing via fast HTTP without browser overhead. Try free on Apify!",
+  "title": "B2B Email, Phone, Tech Stack & Markdown Scraper",
+  "description": "Enrich company domains with verified business emails, phone numbers, LinkedIn/X profiles, 36+ SaaS tech-stack signals & clean LLM/RAG Markdown ($4.00/1K domains — 1,250 free/mo). Auto-crawls /contact, /about & /pricing via fast HTTP with zero browser bloat.",
   "version": "0.0",
   "buildTag": "latest",
   "categories": [
